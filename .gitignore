@@ -1,0 +1,9 @@
+.idea/
+
+!.idea/modules.xml
+!.idea/*.iml
+!.idea/codeStyles/
+!.idea/inspectionProfiles/
+!.idea/dictionaries/
+!.idea/vcs.xml
+!.idea/codeStyles/codeStyleConfig.xml
