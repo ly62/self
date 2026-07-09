@@ -15,10 +15,15 @@ int main() {
     signal_processing::save_audio(cleaned, sr, "output_clean.wav");
     std::cout << "✅ 基础降噪完成！输出: output_clean.wav\n";
 
-    // 4. 添加回声效果（新功能！）
+    // --- 这里是我们要提交的新增逻辑 ---
+    std::cout << "🚀 开始应用回声效果...\n";
+    // 调用我们在 realtime_audio.h 中实现的函数
+    // 参数含义：降噪后的音频, 采样率, 延迟500ms, 衰减0.7
     auto echo_audio = effects::add_echo(cleaned, sr, 500, 0.7f);
-    signal_processing::save_audio(echo_audio, sr, "output_echo.wav");
-    std::cout << "✅ 回声效果添加完成！输出: output_echo.wav\n";
+
+    signal_processing::save_audio(echo_audio, sr, "output_echo_final.wav");
+    std::cout << "✅ 回声处理完成！输出: output_echo_final.wav\n";
+    // ----------------------------------
 
     return 0;
 }
